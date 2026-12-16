@@ -51,15 +51,7 @@ public class Keybinds
     [BindableMethod(name = "GLITCHES_TOGGLEPOGOSTORAGE", category = "CATEGORY_GLITCHES")]
     public static void TogglePogoStorage()
     {
-        if (HeroController.instance.currentDownspike && !HeroController.instance.currentDownspike.EnemyDamager.endedDamage)
-        {
-            HeroController.instance.currentDownspike.CancelAttack();
-        }
-        else
-        {
-            HeroController.instance.currentDownspike = HeroController.instance.downSpike;
-            HeroController.instance.currentDownspike.StartSlash();
-        }
+        Glitches.SetPogoStorage(!Glitches.PogoStorageActive);
     }
     
     [BindableMethod(name = "GLITCHES_DUPEACTIVEROOM", category = "CATEGORY_GLITCHES")]
@@ -67,6 +59,7 @@ public class Keybinds
     {
         GameManager.instance.StartCoroutine(LoadRoom(USceneManager.GetActiveScene().name));
     }
+    
     private static IEnumerator LoadRoom(string sceneName)
     {
         var loadOp = USceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);

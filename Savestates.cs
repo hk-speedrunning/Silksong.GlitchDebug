@@ -5,8 +5,6 @@ namespace GlitchDebug;
 
 internal static class Savestates
 {
-    internal static bool UndupeThisState;
-    
     private static bool StateFlagEnabled(SaveState state, string flagName)
     {
         state.data.customData.TryGetValue(flagName, out var flag);
@@ -15,11 +13,10 @@ internal static class Savestates
 
     internal static void OnSave(SaveState state)
     {
-        if (GlitchDebugPlugin.Instance.SaveDupedStates.Value && !UndupeThisState && state.data.loadedScenes.Length > 1)
+        if (GlitchDebugPlugin.Instance.SaveDupedStates.Value && state.data.loadedScenes.Length > 1)
         {
             state.data.customData["GlitchDebug.Duped"] = "true";
         }
-        UndupeThisState = false; // reset Undupe Active Room override
         
         if (HeroController.instance.GetComponent<Rigidbody2D>().bodyType == RigidbodyType2D.Kinematic)
         {
@@ -31,8 +28,7 @@ internal static class Savestates
             state.data.customData["GlitchDebug.BenchStorage"] = "true";
         }
 
-        if (HeroController.instance.currentDownspike &&
-            !HeroController.instance.currentDownspike.EnemyDamager.endedDamage)
+        if (Glitches.PogoStorageActive)
         {
             state.data.customData["GlitchDebug.PogoStorage"] = "true";
         }
@@ -69,9 +65,7 @@ internal static class Savestates
 
         if (StateFlagEnabled(state, "GlitchDebug.PogoStorage"))
         {
-            // TODO: other crests?
-            HeroController.instance.currentDownspike = HeroController.instance.downSpike;
-            HeroController.instance.currentDownspike.StartSlash();
+            Glitches.SetPogoStorage(true);
         }
     }
 }
