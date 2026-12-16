@@ -1,6 +1,7 @@
 using System.Collections;
 using DebugMod;
 using DebugMod.Hitbox;
+using DebugMod.Keybinds;
 using DebugMod.SaveStates;
 using UnityEngine;
 using UnityEngine.AddressableAssets;

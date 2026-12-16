@@ -6,7 +6,7 @@ using HarmonyLib;
 namespace GlitchDebug;
 
 [BepInAutoPlugin(id: "io.github.hk-speedrunning.glitchdebug")]
-[BepInDependency("io.github.hk-speedrunning.debugmod", "1.0.3")]
+[BepInDependency("io.github.hk-speedrunning.debugmod", "1.2.4")]
 [BepInDependency("org.silksong-modding.modlist", "0.2.0")]
 public partial class GlitchDebugPlugin : BaseUnityPlugin
 {
