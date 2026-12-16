@@ -87,9 +87,17 @@ public class Keybinds
     [BindableMethod(name = "GLITCHES_UNDUPEACTIVEROOM", category = "CATEGORY_GLITCHES")]
     public static void UndupeActiveRoom()
     {
-        Savestates.UndupeThisState = true;
-        var state = SaveStateManager.SaveNewState();
-        GameManager.instance.StartCoroutine(state.Load());
+        GameManager.instance.StartCoroutine(UndupeActiveRoomCoro());
+    }
+
+    private static IEnumerator UndupeActiveRoomCoro()
+    {
+        yield return new WaitUntil(() => GameManager.instance.IsInSceneTransition == false);
+        for (int i = SceneManager.loadedSceneCount - 1; i > 0; i--)
+        {
+            var unloadOp = SceneManager.UnloadSceneAsync((Scene)SceneWatcher.LoadedScenes[i].sceneObject!);
+            yield return unloadOp;
+        }
     }
 
     [BindableMethod(name = "GLITCHES_RESETALLSCENEDATA", category = "CATEGORY_GLITCHES")]
